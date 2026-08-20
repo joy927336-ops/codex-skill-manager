@@ -5,6 +5,11 @@
     "codex-skill-manager": {
       "path": "skills/codex-skill-manager",
       "kind": "local"
+    },
+    "git-workflow": {
+      "source": "$CODEX_HOME/skills/git-workflow",
+      "kind": "adopted",
+      "path": "skills/git-workflow"
     }
   }
 }
