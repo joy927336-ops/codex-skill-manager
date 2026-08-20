@@ -10,6 +10,11 @@
       "source": "$CODEX_HOME/skills/git-workflow",
       "kind": "adopted",
       "path": "skills/git-workflow"
+    },
+    "mcu-git-workflow": {
+      "path": "skills/mcu-git-workflow",
+      "kind": "adopted",
+      "source": "$CODEX_HOME/skills/mcu-git-workflow"
     }
   }
 }
