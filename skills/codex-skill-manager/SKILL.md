@@ -20,6 +20,13 @@ Ordinary local skills retain their name and are backed up before their installed
 
 Stop and ask only when the source is ambiguous, a conflicting fork already has a different upstream, a safe backup cannot be made, or the skill identity cannot be validated.
 
+## Language default
+
+- Write new personal skill prose and newly added instructions in Simplified Chinese by default.
+- Keep skill names, frontmatter keys, command names, code, API identifiers, file paths, schemas, and exact protocol or tool text in their required original form.
+- For an existing English or upstream skill, translate only new or intentionally changed prose unless the user requests a full translation; this keeps diffs small and future merges practical.
+- Use English by default only when the skill explicitly targets an international audience or must mirror upstream documentation.
+
 ## Safety
 
 - Preview and require `--confirm` for delete, rollback, merge, publish, or any push.
