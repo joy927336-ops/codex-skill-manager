@@ -52,7 +52,7 @@ $Body
 
 try {
     $null = New-Item -ItemType Directory -Force -Path $repo, $skillsHome, $backups, (Join-Path $repo 'skills\sample'), (Join-Path $repo 'tools')
-    $null = Invoke-Checked git @('init', '--bare', $remote)
+    $null = Invoke-Checked git @('init', '--bare', '--initial-branch=main', $remote)
     $null = Invoke-Checked git @('init', '-b', 'main', $repo)
     $null = Invoke-Checked git @('-C', $repo, 'config', 'user.name', 'Skill Manager Tests')
     $null = Invoke-Checked git @('-C', $repo, 'config', 'user.email', 'tests@example.invalid')
@@ -181,3 +181,5 @@ try {
         Remove-Item -LiteralPath $resolved -Recurse -Force
     }
 }
+
+exit 0
