@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Skill Manager"
+  short_description: "Version and synchronize personal Codex skills"
+  default_prompt: "Use $codex-skill-manager to safely manage and version my Codex skills."

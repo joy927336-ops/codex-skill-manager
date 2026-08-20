@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "remote": "git@github.com:joy927336-ops/codex-skill-manager.git",
+  "skills": {
+    "codex-skill-manager": {
+      "path": "skills/codex-skill-manager",
+      "kind": "local"
+    }
+  }
+}
