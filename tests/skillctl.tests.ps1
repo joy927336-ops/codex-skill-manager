@@ -108,6 +108,20 @@ try {
     Assert-True ((Get-Content -LiteralPath (Join-Path $repo 'skills\custom-official\SKILL.md') -Raw) -match '(?m)^name: custom-official$') 'fork receives unique name'
     Assert-True ((Get-Content -LiteralPath (Join-Path $skillsHome '.system\official\SKILL.md') -Raw) -eq $originalOfficial) 'protected source remains unchanged'
 
+    Add-Content -LiteralPath (Join-Path $repo 'skills\custom-official\SKILL.md') -Value "`nFork change."
+    $null = Invoke-Ctl @('save', 'official', '--message', 'feat(custom-official): 验证上游名称路由')
+
+    $downloadSource = Join-Path $tempRoot 'download-source'
+    Write-SampleSkill -Path $downloadSource -Name 'downloaded'
+    $null = Invoke-Checked git @('init', '-b', 'main', $downloadSource)
+    $null = Invoke-Checked git @('-C', $downloadSource, 'config', 'user.name', 'Download Source')
+    $null = Invoke-Checked git @('-C', $downloadSource, 'config', 'user.email', 'download@example.invalid')
+    $null = Invoke-Checked git @('-C', $downloadSource, 'add', 'SKILL.md')
+    $null = Invoke-Checked git @('-C', $downloadSource, 'commit', '-m', 'chore: 创建下载源')
+    $null = Invoke-Ctl @('download', $downloadSource)
+    Assert-True (Test-Path -LiteralPath (Join-Path $repo 'skills\downloaded\SKILL.md')) 'download imports a single-skill Git repository'
+    Assert-True ((Get-Item -LiteralPath (Join-Path $skillsHome 'downloaded')).Attributes -band [IO.FileAttributes]::ReparsePoint) 'download mounts imported skill'
+
     $syncPreview = Invoke-Ctl @('sync') -ShouldFail
     Assert-True ($syncPreview -match 'Confirmation required') 'ahead sync requires confirmation'
     $null = Invoke-Ctl @('sync', '--confirm')
