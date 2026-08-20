@@ -1,5 +1,31 @@
+# System or installer-managed skills
+.system/
+skills/.system/
+
+# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
-*.log
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
 .tmp/
+*.tmp
+*.temp
+*.bak
+*.orig
+*~
+
+# Logs
+*.log
+logs/
+
+# Archives and local exports
+*.zip
+*.7z
+*.rar
